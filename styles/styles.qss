@@ -1,0 +1,138 @@
+@font-face {
+    font-family: "Poppins";
+    src: url("../assets/fonts/Poppins-Regular.ttf");
+}
+
+/* General styles */
+QWidget {
+    background-color: #1C2833;
+    color: #D5D8DC;
+    font-family: "Poppins";
+    font-size: 14px;
+}
+
+/* Labels */
+QLabel {
+    font-size: 16px;
+    color: #AED6F1;
+    font-weight: bold;
+    background-color: transparent;
+}
+
+/* Line edits */
+QLineEdit {
+    background-color: #283747;
+    border: 1px solid #5DADE2;
+    border-radius: 6px;
+    padding: 6px;
+    color: #D5D8DC;
+    font-size: 14px;
+}
+
+/* Buttons */
+QPushButton {
+    background-color: #3498DB;
+    border: none;
+    border-radius: 6px;
+    padding: 10px;
+    color: #FDFEFE;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+QPushButton:hover {
+    background-color: #2980B9;
+    color: #FDFEFE;
+}
+
+QPushButton:pressed {
+    background-color: #1F618D;
+    color: #FDFEFE;
+}
+
+/* Splitter handle */
+QSplitter::handle {
+    background-color: #5DADE2;
+    width: 4px;
+    height: 4px;
+}
+
+/* Text edits */
+QTextEdit {
+    background-color: #283747;
+    color: #D5D8DC;
+    font-size: 14px;
+    border: 1px solid #5DADE2;
+    border-radius: 6px;
+    padding: 6px;
+}
+
+QTextEdit:focus {
+    border: 1px solid #2980B9;
+}
+
+/* List widgets */
+QListWidget {
+    font-size: 14px;
+    color: #D5D8DC;
+    background-color: #1C2833;
+    border: 1px solid #5DADE2;
+    border-radius: 6px;
+}
+
+QListWidget::item {
+    padding: 8px;
+}
+
+QListWidget::item:selected {
+    background-color: #2980B9;
+    color: #FDFEFE;
+    border: 1px solid #5DADE2;
+    border-radius: 6px;
+    padding: 8px;
+}
+
+/* Scroll bars */
+QScrollBar:vertical {
+    border: none;
+    background: #283747;
+    width: 10px;
+    margin: 0px;
+}
+
+QScrollBar::handle:vertical {
+    background: #5DADE2;
+    border-radius: 5px;
+    min-height: 20px;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    background: none;
+    height: 0px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #2980B9;
+}
+
+QScrollBar:horizontal {
+    border: none;
+    background: #283747;
+    height: 10px;
+    margin: 0px;
+}
+
+QScrollBar::handle:horizontal {
+    background: #5DADE2;
+    border-radius: 5px;
+    min-width: 20px;
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    background: none;
+    width: 0px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background: #2980B9;
+}

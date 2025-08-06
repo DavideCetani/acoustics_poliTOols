@@ -1,0 +1,223 @@
+QWidget {
+    background-color: #1a1b2f; /* Darker blue background */
+    color: #cdd6f4; /* Softer white with a slight blue tint */
+    font-family: "Poppins", Arial, sans-serif; /* Modern font */
+    font-size: 14pt; /* Slightly smaller font for a cleaner look */
+}
+
+QMainWindow {
+    background-color: #1a1b2f; /* Match the main background */
+}
+
+QLabel {
+    color: #cdd6f4; /* Softer white with a slight blue tint */
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 14pt;
+}
+
+QDoubleSpinBox {
+    background-color: #2b2d4f; /* Slightly lighter blue background for input fields */
+    color: #cdd6f4;
+    border: 1px solid #3c3e5f; /* Subtle blue border */
+    border-radius: 6px; /* Rounded corners */
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 14pt;
+}
+
+QFrame {
+    background-color: #2b2d4f;
+    border: 1px solid #3c3e5f;
+}
+
+QFrame#separator {
+    background-color: #89b4fa; /* Bright blue accent color for separators */
+    height: 2px;
+    border: none;
+}
+
+QSplitter::handle {
+    background-color: #3c3e5f; /* Subtle blue handle color */
+}
+
+QSplitter::handle:hover {
+    background-color: #89b4fa; /* Bright blue accent color on hover */
+}
+
+/* Modernized QSlider styles */
+QSlider {
+    background: transparent;
+}
+
+QSlider::groove:horizontal {
+    background: #3c3e5f; /* Subtle blue groove color */
+    height: 8px; /* Thicker groove for a modern look */
+    border-radius: 4px;
+}
+
+QSlider::handle:horizontal {
+    background: #89b4fa; /* Bright blue accent color for handles */
+    border: 1px solid #3c3e5f;
+    width: 14px;
+    height: 14px;
+    margin: -4px 0; /* Center the handle */
+    border-radius: 7px; /* Fully rounded handle */
+}
+
+QSlider::handle:horizontal:hover {
+    background: #b4d8f8; /* Lighter blue accent on hover */
+    border: 1px solid #89b4fa;
+}
+
+QSlider:disabled {
+    background: #2b2d4f; /* Match the theme background for disabled state */
+}
+
+/* Add styles for QPushButton */
+QPushButton {
+    background-color: #3c3e5f; /* Subtle blue button background */
+    color: #cdd6f4; /* Text color */
+    border: 1px solid #3c3e5f;
+    border-radius: 6px;
+    padding: 6px 12px; /* Padding for a modern look */
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 14pt;
+}
+
+QPushButton:hover {
+    background-color: #89b4fa; /* Bright blue accent color on hover */
+    color: #1a1b2f; /* Dark text on hover */
+}
+
+QPushButton:pressed {
+    background-color: #b4d8f8; /* Lighter blue accent when pressed */
+    color: #1a1b2f;
+}
+
+/* Style for the play/stop button */
+QPushButton#playButton {
+    background-color: #3c3e5f; /* Subtle blue button background */
+    color: #cdd6f4; /* Text color */
+    border: 1px solid #3c3e5f;
+    border-radius: 6px;
+    padding: 6px 12px; /* Padding for a modern look */
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 14pt;
+}
+
+QPushButton#playButton:checked {
+    background-color: #89b4fa; /* Bright blue accent color when active */
+    color: #1a1b2f; /* Dark text when active */
+}
+
+QPushButton#playButton:hover {
+    background-color: #b4d8f8; /* Lighter blue accent on hover */
+    color: #1a1b2f;
+}
+
+/* Style for the volume slider */
+QSlider#volumeSlider {
+    background: transparent;
+}
+
+QSlider#volumeSlider::groove:horizontal {
+    background: #3c3e5f; /* Subtle blue groove color */
+    height: 8px; /* Thicker groove for a modern look */
+    border-radius: 4px;
+}
+
+QSlider#volumeSlider::handle:horizontal {
+    background: #89b4fa; /* Bright blue accent color for handles */
+    border: 1px solid #3c3e5f;
+    width: 14px;
+    height: 14px;
+    margin: -4px 0; /* Center the handle */
+    border-radius: 7px; /* Fully rounded handle */
+}
+
+QSlider#volumeSlider::handle:horizontal:hover {
+    background: #b4d8f8; /* Lighter blue accent on hover */
+    border: 1px solid #89b4fa;
+}
+
+QTableWidget {
+    background-color: #2b2d4f; /* Slightly lighter blue background */
+    color: #cdd6f4; /* Softer white text */
+    gridline-color: #3c3e5f; /* Subtle blue grid lines */
+    border: 1px solid #3c3e5f; /* Border matching the theme */
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 14pt;
+}
+
+QTableWidget::item {
+    border: none; /* Remove item borders */
+    padding: 4px; /* Add padding for a cleaner look */
+}
+
+QTableWidget::item:selected {
+    background-color: #89b4fa; /* Bright blue for selected items */
+    color: #1a1b2f; /* Dark text for contrast */
+}
+
+QHeaderView::section {
+    background-color: #3c3e5f; /* Subtle blue for headers */
+    color: #cdd6f4; /* Softer white text */
+    border: 1px solid #3c3e5f; /* Border matching the theme */
+    padding: 4px;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 14pt;
+}
+
+/* Scrollbar styles */
+QScrollBar:horizontal {
+    border: none;
+    background: #2b2d4f; /* Match the theme background */
+    height: 12px;
+    margin: 0px 20px 0px 20px;
+}
+
+QScrollBar::handle:horizontal {
+    background: #89b4fa; /* Bright blue handle */
+    min-width: 20px;
+    border-radius: 6px;
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    background: #3c3e5f; /* Subtle blue for buttons */
+    width: 20px;
+    border-radius: 6px;
+}
+
+QScrollBar::add-line:horizontal:hover, QScrollBar::sub-line:horizontal:hover {
+    background: #89b4fa; /* Bright blue on hover */
+}
+
+QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
+    background: none;
+}
+
+QScrollBar:vertical {
+    border: none;
+    background: #2b2d4f; /* Match the theme background */
+    width: 12px;
+    margin: 20px 0px 20px 0px;
+}
+
+QScrollBar::handle:vertical {
+    background: #89b4fa; /* Bright blue handle */
+    min-height: 20px;
+    border-radius: 6px;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    background: #3c3e5f; /* Subtle blue for buttons */
+    height: 20px;
+    border-radius: 6px;
+}
+
+QScrollBar::add-line:vertical:hover, QScrollBar::sub-line:vertical:hover {
+    background: #89b4fa; /* Bright blue on hover */
+}
+
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
+    background: none;
+}

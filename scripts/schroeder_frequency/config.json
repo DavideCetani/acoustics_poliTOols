@@ -1,0 +1,19 @@
+
+{
+  "inputs": [
+    {
+        "name": "reverb_time",
+        "label": "Reverberation time (seconds)",
+        "type": "float",
+        "decimals": 2,
+        "default": 1.0
+    },
+    {
+        "name": "volume",
+        "label": "Volume (m³)",
+        "type": "float",
+        "decimals": 2,
+        "default": 50.0
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "inputs": [
+    {
+      "name": "audio_file",
+      "label": "Audio file (wav, aiff, aif)",
+      "type": "file",
+      "file_types": [".wav", ".aiff", ".aif"]
+    }
+  ]
+}
