@@ -1,5 +1,5 @@
 {
-  "audio_file": "D:/Visual Studio/Simple-Audio-Toolkit/assets/audio_samples/out_denoise.wav",
-  "gain_db": -4.0,
-  "output_path": "D:\\OneDrive - Politecnico di Torino\\Documenti\\TOOLKIT TEST"
+  "audio_file": "/Users/riccardogiovannirosso/Documents/samples/Phonk Drum Kit Vol. 5/Kicks/Phonk Kick (8).wav",
+  "gain_db": -31.0,
+  "output_path": "/Users/riccardogiovannirosso/Desktop"
 }

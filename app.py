@@ -239,6 +239,27 @@ class ProjectRunner(QWidget):
                 widget = container
                 self.inputs_widgets[inp["name"]] = line_edit
 
+            elif t == "folder":
+                # Similar to file but open directory selector and allow folder drag-drop
+                container = QWidget()
+                h_layout = QHBoxLayout()
+                h_layout.setContentsMargins(0, 0, 0, 0)
+                container.setLayout(h_layout)
+
+                line_edit = FileDropLineEdit()
+                browse_btn = QPushButton("Browse")
+
+                def browse_folder():
+                    fname = QFileDialog.getExistingDirectory(self, "Select Folder")
+                    if fname:
+                        line_edit.setText(fname)
+
+                browse_btn.clicked.connect(browse_folder)
+                h_layout.addWidget(line_edit)
+                h_layout.addWidget(browse_btn)
+                widget = container
+                self.inputs_widgets[inp["name"]] = line_edit
+
             elif t == "int":
                 spin = QSpinBox()
                 spin.setMinimum(inp.get("min", -2147483648))

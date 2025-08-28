@@ -6,3 +6,4 @@ sounddevice
 pyqtgraph
 soundfile
 PyOpenGL
+markdown

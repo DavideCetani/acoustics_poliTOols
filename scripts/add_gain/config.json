@@ -16,7 +16,7 @@
     {
       "name": "output_path",
       "label": "Output Directory",
-      "type": "text",
+  "type": "folder",
       "default": ""
     }
   ]

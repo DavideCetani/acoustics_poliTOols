@@ -1,4 +1,5 @@
 import json
+import sys
 import numpy as np
 import soundfile as sf  
 from pathlib import Path
@@ -22,15 +23,22 @@ def main(input_params):
     # data acquisition
     audio_path = Path(input_params.get("audio_file"))
     gain_db = float(input_params.get("gain_db", 0))
-    output_dir = Path(input_params.get("output_path"))
+    output_dir = Path(input_params.get("output_path") or "")
 
     if not audio_path.exists():
         print(f"Audio file not found: {audio_path}")
-        return
+        return 1
 
-    if not output_dir.exists():
-        print(f"Output directory does not exist: {output_dir}")
-        return
+    # If output_dir not provided, use audio file parent
+    if not output_dir:
+        output_dir = audio_path.parent
+
+    # Create output directory if it doesn't exist
+    try:
+        output_dir.mkdir(parents=True, exist_ok=True)
+    except Exception as e:
+        print(f"Unable to create or access output directory {output_dir}: {e}")
+        return 2
 
     # read
     try:
@@ -56,8 +64,10 @@ def main(input_params):
     try:
         sf.write(output_path, processed_data, sr)
         print(f"File salvato in: {output_path}")
+        return 0
     except Exception as e:
         print(f"Errore nel salvataggio: {e}")
+        return 3
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
@@ -67,4 +77,9 @@ if __name__ == "__main__":
     with open(args.input_json, "r") as f:
         params = json.load(f)
 
-    main(params)
+    exit_code = main(params)
+    # Ensure a proper exit code for subprocess
+    try:
+        sys.exit(exit_code if isinstance(exit_code, int) else 0)
+    except Exception:
+        sys.exit(0)
