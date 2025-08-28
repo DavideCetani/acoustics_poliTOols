@@ -58,7 +58,7 @@ class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
         self.leftFrameContent.modeSlider.valueChanged.connect(self.update_room_modes)
 
         self.adjustSplitter()
-        self.showFullScreen()
+        self.showMaximized()
 
         # Ensure the main window accepts focus and key events
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)

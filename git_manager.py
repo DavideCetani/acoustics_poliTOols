@@ -1,6 +1,7 @@
 import sys
 import subprocess
 import os
+import locale
 from PyQt6.QtWidgets import (
     QApplication, QDialog, QVBoxLayout, QPushButton, QTextEdit, QLineEdit, QMessageBox
 )
@@ -52,19 +53,35 @@ class GitManager(QDialog):
         if not message:
             QMessageBox.warning(self, "Error", "Commit message cannot be empty.")
             return
-        self.run_git_command(f"git commit -m \"{message}\"", "Committing changes...")
+        self.run_git_command(f'git commit -m "{message}"', "Committing changes...")
 
     def git_push(self):
         self.run_git_command("git push", "Pushing changes...")
 
     def run_git_command(self, command, description):
+        """
+        Run a git command and append output to the console.
+        Works on Windows, macOS and Linux with proper encoding handling.
+        """
         try:
-            process = subprocess.Popen(command, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            process = subprocess.Popen(
+                command, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE
+            )
             stdout, stderr = process.communicate()
-            if process.returncode == 0:
-                self.output_console.append(f"{description} Success:\n{stdout.decode()}")
+
+            # Determine encoding
+            if sys.platform.startswith("win"):
+                encoding = locale.getpreferredencoding()  # Windows default code page
             else:
-                self.output_console.append(f"{description} Failed:\n{stderr.decode()}")
+                encoding = "utf-8"
+
+            stdout_decoded = stdout.decode(encoding, errors="replace")
+            stderr_decoded = stderr.decode(encoding, errors="replace")
+
+            if process.returncode == 0:
+                self.output_console.append(f"{description} Success:\n{stdout_decoded}")
+            else:
+                self.output_console.append(f"{description} Failed:\n{stderr_decoded}")
         except Exception as e:
             self.output_console.append(f"Error executing {description}: {e}")
 
@@ -74,16 +91,18 @@ if __name__ == "__main__":
     # Base path for the project
     base_path = Path(__file__).parent
 
-    # Register the Poppins font
-    QFontDatabase.addApplicationFont(os.path.join(base_path, "assets/fonts/Poppins/Poppins-Regular.ttf"))
-    QFontDatabase.addApplicationFont(os.path.join(base_path, "assets/fonts/Poppins/Poppins-Bold.ttf"))
-    QFontDatabase.addApplicationFont(os.path.join(base_path, "assets/fonts/Poppins/Poppins-Italic.ttf"))
-    app.setFont(QFont("Poppins"))
+    # Register the Poppins font if available
+    fonts_path = base_path / "assets" / "fonts" / "Poppins"
+    if fonts_path.exists():
+        for font_file in ["Poppins-Regular.ttf", "Poppins-Bold.ttf", "Poppins-Italic.ttf"]:
+            QFontDatabase.addApplicationFont(str(fonts_path / font_file))
+        app.setFont(QFont("Poppins"))
 
-    # Load .qss stylesheet
+    # Load .qss stylesheet if available
     stylesheet_path = base_path / "styles" / "styles.qss"
-    with open(stylesheet_path, "r") as f:
-        app.setStyleSheet(f.read())
+    if stylesheet_path.exists():
+        with open(stylesheet_path, "r") as f:
+            app.setStyleSheet(f.read())
 
     manager = GitManager()
     manager.exec()

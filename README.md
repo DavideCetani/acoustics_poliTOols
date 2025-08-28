@@ -156,7 +156,7 @@ To ensure consistency and avoid issues, follow these naming standards when creat
 2. Navigate to the project directory.
 3. Run the command:
    ```bash
-   ./setup_env.sh
+   bash ./setup_env.sh
    ```
 
 ## Run Instructions
@@ -168,9 +168,9 @@ To ensure consistency and avoid issues, follow these naming standards when creat
 ### macOS/Linux
 - To run the main app, open the Terminal and execute:
    ```bash
-   ./run_app.sh
+   bash ./run_app.sh
    ```
 - To run the Git Manager, open the Terminal and execute:
    ```bash
-   ./run_git_manager.sh
+   bash ./run_git_manager.sh
    ```

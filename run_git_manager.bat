@@ -1,4 +1,9 @@
 @echo off
-REM Run the Git Manager application
+REM Activate the virtual environment
 call env\Scripts\activate.bat
-start /min python git_manager.py
+
+REM Use the Python interpreter from the venv
+set VENV_PYTHON=%CD%\env\Scripts\python.exe
+
+REM Run Git Manager minimized
+start /min "" "%VENV_PYTHON%" git_manager.py

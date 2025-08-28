@@ -28,7 +28,7 @@ if __name__ == "__main__":
     def show_main_window():
         global main_window
         main_window = MainWindow()
-        main_window.show()
+        main_window.showMaximized()
         splash.close()
 
     splash_screen_duration = 2000
